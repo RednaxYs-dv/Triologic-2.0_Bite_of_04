@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard - Don Pedro Barberia</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  :root {
+    --primary-color: #393E46;
+    --secondary-color: #948979;
+    --accent-color: #948979;
+    --text-light: #f8f9fa;
+    --text-dark: #333;
+    --bg-dark: #222;
+    --bg-medium: #333;
+    --bg-light: #444;
+  }
+  
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    padding: 0;
+  }
+  
+  h1, h2 {
+    font-family: 'Anton', sans-serif;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+  }
+  
+  .container {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  /* Sidebar Styles */
+  .sidebar {
+    width: 250px;
+    background: var(--primary-color);
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    margin-left: 10px;
+  }
+  
+  .nav-menu {
+    margin-top: 20px;
+  }
+  
+  .nav-item {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  
+  .nav-item:hover, .nav-item.active {
+    background: rgba(0,0,0,0.2);
+    color: var(--accent-color);
+  }
+  
+  .nav-item i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+  }
+  
+  /* Main Content Styles */
+  .main-content {
+    flex: 1;
+    padding: 20px;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .user-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  
+  /* Form Styles */
+  .card {
+    background: var(--bg-medium);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  .form-row {
+    margin-bottom: 15px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: var(--bg-light);
+    color: var(--text-light);
+    font-family: 'Open Sans', sans-serif;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .btn-primary {
+    background: var(--accent-color);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background: #b35917;
+  }
+  
+  .btn-danger {
+    background: #dc3545;
+    color: white;
+  }
+  
+  .btn-danger:hover {
+    background: #c82333;
+  }
+  
+  /* Table Styles */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--bg-medium);
+  }
+  
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+  }
+  
+  th {
+    background: var(--primary-color);
+    font-weight: 600;
+  }
+  
+  tr:hover {
+    background: rgba(0,0,0,0.1);
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 5px;
+  }
+  
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+    
+    .sidebar {
+      width: 100%;
+      padding: 10px 0;
+    }
+    
+    .nav-menu {
+      display: flex;
+      overflow-x: auto;
+    }
+    
+    .nav-item {
+      white-space: nowrap;
+    }
+  }
+  
+  /* Logout Button Styles */
+  .logout-btn {
+    background: var(--accent-color);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .logout-btn:hover {
+    background: #7a6e5f;
+  }
+  
+  /* Appointments Section Styles */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .appointment-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .appointment-filters .form-control {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: var(--bg-light);
+    color: var(--text-light);
+  }
+  
+  .appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  
+  .appointments-table th,
+  .appointments-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+  }
+  
+  .appointments-table th {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    font-weight: 600;
+  }
+  
+  .appointments-table tbody tr:hover {
+    background-color: rgba(148, 137, 121, 0.1);
+  }
+  
+  .status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  
+  .status-scheduled {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+  }
+  
+  .status-completed {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+  }
+  
+  .status-cancelled {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+  }
+  
+  .btn-action {
+    padding: 4px 8px;
+    margin: 0 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  
+  .btn-complete {
+    background-color: #28a745;
+    color: white;
+  }
+  
+  .btn-cancel {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  .btn-edit {
+    background-color: #17a2b8;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div class="logo-container">
+      <img src="donpedro.png" alt="Don Pedro Logo" width="40">
+      <div class="logo">DON PEDRO</div>
+    </div>
+    
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('clients')">
+        <i class="fas fa-users"></i>
+        <span>Users</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('appointments')">
+        <i class="fas fa-calendar"></i>
+        <span>Appointments</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('settings')">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>Dashboard</h1>
+      <div class="user-info">
+        <span>Welcome, Admin</span>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+    </div>
+    
+    <!-- User Statistics Section -->
+    <div class="stats-grid">
+      <div class="stats-card">
+        <div class="stats-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stats-info">
+          <h3 class="stats-title">Total Users</h3>
+          <p class="stats-number" id="totalUsers">0</p>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <div class="stats-icon">
+          <i class="fas fa-user-check"></i>
+        </div>
+        <div class="stats-info">
+          <h3 class="stats-title">Active Users</h3>
+          <p class="stats-number" id="activeUsers">0</p>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <div class="stats-icon">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <div class="stats-info">
+          <h3 class="stats-title">User Distribution</h3>
+          <div class="pie-chart" id="userDistributionChart"></div>
+          <div class="chart-legend" id="userDistributionLegend"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clients Section -->
+    <div id="clientsSection" style="display: none;">
+      <h2>Clients</h2>
+      <div class="clients-filter">
+        <input type="text" id="clientSearch" placeholder="Search clients..." class="form-control">
+        <select id="clientSort" class="form-control">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="appointments">Most Appointments</option>
+        </select>
+      </div>
+      <div class="clients-list" id="clientsList">
+        <!-- Clients will be dynamically added here -->
+      </div>
+    </div>
+
+    <!-- Appointments Section -->
+    <div id="appointmentsSection" class="content-section" style="display: none;">
+      <div class="section-header">
+        <h2><i class="fas fa-calendar-alt"></i> Appointments</h2>
+        <div class="appointment-filters">
+          <select id="statusFilter" class="form-control">
+            <option value="all">All Status</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <input type="text" id="searchAppointments" class="form-control" placeholder="Search appointments...">
+        </div>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="appointments-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Date & Time</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTableBody">
+            <!-- Appointments will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Add New Appointment Card -->
+    <div class="card">
+      <h2>Add New Appointment</h2>
+      <div class="form-row">
+        <label for="clientName">Client's Name</label>
+        <input type="text" id="clientName" placeholder="Enter client's name">
+      </div>
+      <div class="form-row">
+        <label for="appointmentDateTime">Date & Time</label>
+        <input type="datetime-local" id="appointmentDateTime">
+      </div>
+      <div class="form-row">
+        <label for="serviceType">Service</label>
+        <select id="serviceType">
+          <option value="" disabled selected>Select service</option>
+          <option value="Haircut">Haircut</option>
+          <option value="Beard Trim">Beard Trim</option>
+          <option value="Hair Coloring">Hair Coloring</option>
+          <option value="Shave">Shave</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+      </div>
+      <button class="btn btn-primary" onclick="addAppointment()">
+        <i class="fas fa-plus"></i> Add Appointment
+      </button>
+    </div>
+    
+    <!-- Appointments Table -->
+    <div class="card">
+      <h2>Scheduled Appointments</h2>
+      <table id="appointmentsTable">
+        <thead>
+          <tr>
+            <th>Client's Name</th>
+            <th>Date & Time</th>
+            <th>Service</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Appointment rows will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  document.getElementById('logoutBtn').addEventListener('click', async function() {
+  try {
+    const response = await fetch('logout.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      credentials: 'same-origin' // Important for session cookies
+    });
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      // Clear any client-side storage if needed
+      localStorage.clear();
+      sessionStorage.clear();
+      
+      // Redirect to login page
+      window.location.href = 'index.html';
+    } else {
+      alert('Logout failed. Please try again.');
+    }
+  } catch (error) {
+    console.error('Logout error:', error);
+    alert('An error occurred during logout');
+  }
+});
+  // Initial dummy data for appointments
+  // Function to fetch clients data
+  async function fetchClients() {
+    try {
+      const response = await fetch('get_clients.php');
+      const data = await response.json();
+
+      if (data.success) {
+        displayClients(data.clients);
+      }
+    } catch (error) {
+      console.error('Error fetching clients:', error);
+    }
+  }
+
+  // Function to display clients
+  function displayClients(clients) {
+    const clientsList = document.getElementById('clientsList');
+    clientsList.innerHTML = '';
+
+    clients.forEach(client => {
+      const clientCard = document.createElement('div');
+      clientCard.className = 'client-card';
+      clientCard.innerHTML = `
+        <div class="client-header">
+          <h3>${client.username}</h3>
+          <span class="client-email">${client.email}</span>
+        </div>
+        <div class="client-info">
+          <div class="client-stats">
+            <div class="stat-item">
+              <i class="fas fa-calendar"></i>
+              <span>Total Appointments: ${client.total_appointments}</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Completed: ${client.completed_appointments}</span>
+            </div>
+          </div>
+          <div class="recent-appointments">
+            <h4>Recent Appointments</h4>
+            <div class="appointments-list">
+              ${client.recent_appointments.map(app => `
+                <div class="appointment-item">
+                  <div class="appointment-details">
+                    <span class="service">${app.service}</span>
+                    <span class="date">${app.date} ${app.time}</span>
+                  </div>
+                  <span class="status ${app.status}">${app.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      clientsList.appendChild(clientCard);
+    });
+  }
+
+  // Function to handle client search
+  document.getElementById('clientSearch').addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const filteredClients = clients.filter(client => 
+      client.username.toLowerCase().includes(searchTerm) ||
+      client.email.toLowerCase().includes(searchTerm)
+    );
+    displayClients(filteredClients);
+  });
+
+  // Function to handle client sorting
+  document.getElementById('clientSort').addEventListener('change', function(e) {
+    const sortType = e.target.value;
+    
+    switch(sortType) {
+      case 'newest':
+        clients.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        break;
+      case 'oldest':
+        clients.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+        break;
+      case 'appointments':
+        clients.sort((a, b) => b.total_appointments - a.total_appointments);
+        break;
+    }
+    displayClients(clients);
+  });
+
+  // Function to show different sections
+  function showSection(section) {
+    // Hide all sections
+    document.querySelectorAll('.card, #clientsSection, #appointmentsSection').forEach(el => el.style.display = 'none');
+    
+    // Show appropriate section
+    switch(section) {
+      case 'dashboard':
+        // Show dashboard cards
+        document.querySelectorAll('.card').forEach(card => card.style.display = 'block');
+        break;
+      case 'clients':
+        // Show clients section and fetch data
+        document.getElementById('clientsSection').style.display = 'block';
+        fetchClients();
+        break;
+      case 'appointments':
+        // Show appointments section and fetch data
+        document.getElementById('appointmentsSection').style.display = 'block';
+        fetchAppointments();
+        break;
+      case 'settings':
+        // Add your settings section code here
+        break;
+    }
+    
+    // Update active menu item
+    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+    event.currentTarget.parentElement.classList.add('active');
+  }
+
+  // Function to fetch appointments
+  async function fetchAppointments() {
+    try {
+      const response = await fetch('get_appointments.php');
+      const data = await response.json();
+
+      if (data.success) {
+        displayAppointments(data.appointments);
+      }
+    } catch (error) {
+      console.error('Error fetching appointments:', error);
+    }
+  }
+
+  // Function to display appointments
+  function displayAppointments(appointments) {
+    const appointmentsList = document.getElementById('appointmentsList');
+    appointmentsList.innerHTML = '';
+
+    appointments.forEach(appt => {
+      const appointmentCard = document.createElement('div');
+      appointmentCard.className = 'appointment-card';
+      appointmentCard.innerHTML = `
+        <div class="appointment-header ${appt.status}">
+          <div class="appointment-info">
+            <h3>${appt.service}</h3>
+            <div class="appointment-details">
+              <span class="date">${appt.date}</span>
+              <span class="time">${appt.time}</span>
+            </div>
+          </div>
+          <div class="client-info">
+            <h4>${appt.username}</h4>
+            <div class="contact-info">
+              <span class="email">${appt.email}</span>
+              ${appt.phone ? `<span class="phone">${appt.phone}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="appointment-body">
+          <div class="status">
+            <span>Status: ${appt.status}</span>
+          </div>
+          ${appt.notes ? `<div class="notes">Notes: ${appt.notes}</div>` : ''}
+          <div class="client-history">
+            <h4>Client History</h4>
+            <div class="history-list">
+              ${appt.client_history.map(hist => `
+                <div class="history-item">
+                  <span class="service">${hist.service}</span>
+                  <span class="date">${hist.date} ${hist.time}</span>
+                  <span class="status ${hist.status}">${hist.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      appointmentsList.appendChild(appointmentCard);
+    });
+  }
+
+  // Add filtering functionality
+  document.getElementById('statusFilter').addEventListener('change', function() {
+    filterAppointments();
+  });
+
+  document.getElementById('dateFilter').addEventListener('change', function() {
+    filterAppointments();
+  });
+
+  document.getElementById('searchFilter').addEventListener('input', function() {
+    filterAppointments();
+  });
+
+  function filterAppointments() {
+    const status = document.getElementById('statusFilter').value;
+    const date = document.getElementById('dateFilter').value;
+    const search = document.getElementById('searchFilter').value.toLowerCase();
+
+    const appointmentCards = document.querySelectorAll('.appointment-card');
+    appointmentCards.forEach(card => {
+      const appointment = card.querySelector('.appointment-header');
+      const appointmentStatus = appointment.className.split(' ')[1];
+      const appointmentDate = appointment.querySelector('.date').textContent;
+      const clientName = card.querySelector('.client-info h4').textContent.toLowerCase();
+
+      const matchesStatus = status === 'all' || appointmentStatus === status;
+      const matchesDate = !date || appointmentDate === date;
+      const matchesSearch = search === '' || clientName.includes(search);
+
+      card.style.display = matchesStatus && matchesDate && matchesSearch ? 'block' : 'none';
+    });
+  }
+
+  // Add click event to all nav items
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+      showSection(this.querySelector('span').textContent.toLowerCase());
+    });
+  });
+
+  // Logout functionality
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    // Clear session
+    fetch('logout.php', {
+      method: 'POST'
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Redirect to index page
+        window.location.href = 'index.html';
+      } else {
+        alert('Logout failed');
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('An error occurred during logout');
+    });
+  });
+
+  // Initial dummy data for appointments
+  let appointments = [
+    { id: 1, clientName: 'Juan Dela Cruz', datetime: '2025-06-01T10:00', service: 'Haircut' },
+    { id: 2, clientName: 'Maria Santos', datetime: '2025-06-02T14:30', service: 'Beard Trim' }
+  ];
+
+  // Render appointments in the table
+  function renderAppointments() {
+    const tbody = document.querySelector('#appointmentsTable tbody');
+    tbody.innerHTML = '';
+
+    appointments.forEach(app => {
+      const tr = document.createElement('tr');
+
+      tr.innerHTML = `
+        <td>${app.clientName}</td>
+        <td>${formatDateTime(app.datetime)}</td>
+        <td>${app.service}</td>
+        <td class="action-buttons">
+          <button class="btn btn-primary" onclick="editAppointment(${app.id})">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="btn btn-danger" onclick="deleteAppointment(${app.id})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Format datetime for display
+  function formatDateTime(datetime) {
+    const options = { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric',
+      hour: '2-digit', 
+      minute: '2-digit',
+      hour12: true
+    };
+    return new Date(datetime).toLocaleString('en-US', options);
+  }
+
+  // Add new appointment
+  function addAppointment() {
+    const clientNameInput = document.getElementById('clientName');
+    const datetimeInput = document.getElementById('appointmentDateTime');
+    const serviceInput = document.getElementById('serviceType');
+    const amountInput = document.getElementById('amount');
+
+    const clientName = clientNameInput.value.trim();
+    const datetime = datetimeInput.value;
+    const service_id = serviceInput.value;
+    const amount = amountInput.value;
+
+    if (!clientName || !datetime || !service_id || !amount) {
+      alert('Please fill all appointment fields.');
+      return;
+    }
+
+    // Create form data
+    const formData = new FormData();
+    formData.append('service_id', service_id);
+    formData.append('appointment_date', datetime);
+    formData.append('amount', amount);
+
+    // Send data to server
+    fetch('book-appointment.php', {
+      method: 'POST',
+      body: formData,
+      credentials: 'same-origin' // Include cookies for session
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Refresh appointments after successful addition
+        fetchAppointments();
+        // Clear form
+        clientNameInput.value = '';
+        datetimeInput.value = '';
+        serviceInput.selectedIndex = 0;
+        amountInput.value = '';
+        
+        alert('Appointment added successfully!');
+      } else {
+        alert('Error: ' + (data.message || 'Failed to add appointment'));
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('An error occurred while adding the appointment');
+    });
+  }
+
+  // Edit appointment (simplified for this example)
+  function editAppointment(id) {
+    const appointment = appointments.find(a => a.id === id);
+    if (appointment) {
+      document.getElementById('clientName').value = appointment.clientName;
+      document.getElementById('appointmentDateTime').value = appointment.datetime;
+      document.getElementById('serviceType').value = appointment.service;
+      
+      // Remove the old appointment
+      appointments = appointments.filter(a => a.id !== id);
+    }
+  }
+
+  // Delete appointment
+  function deleteAppointment(id) {
+    if (confirm('Are you sure you want to delete this appointment?')) {
+      appointments = appointments.filter(a => a.id !== id);
+      renderAppointments();
+    }
+  }
+
+  // Initial render
+  renderAppointments();
+  
+  // Appointments section functionality
+  async function fetchAppointments() {
+    try {
+      const response = await fetch('get_appointments.php');
+      const data = await response.json();
+      
+      if (data.success && data.data) {
+        displayAppointments(data.data);
+        window.allAppointments = data.data; // Store for filtering
+        filterAppointments();
+      } else {
+        throw new Error(data.message || 'Failed to fetch appointments');
+      }
+    } catch (error) {
+      console.error('Error fetching appointments:', error);
+      alert('Error loading appointments: ' + error.message);
+    }
+  }
+  
+  function displayAppointments(appointments) {
+    const tbody = document.getElementById('appointmentsTableBody');
+    if (!tbody) return;
+    
+    tbody.innerHTML = '';
+    
+    if (appointments.length === 0) {
+      const row = document.createElement('tr');
+      row.innerHTML = `<td colspan="7" class="text-center">No appointments found</td>`;
+      tbody.appendChild(row);
+      return;
+    }
+    
+    appointments.forEach(appt => {
+      const row = document.createElement('tr');
+      const statusClass = `status-${appt.status.toLowerCase()}`;
+      
+      row.innerHTML = `
+        <td>#${appt.id}</td>
+        <td>
+          <div class="fw-bold">${appt.customer_name || 'N/A'}</div>
+          <small class="text-muted">${appt.phone || ''}</small>
+        </td>
+        <td>${appt.service || 'N/A'}</td>
+        <td>${formatDate(appt.appointment_date)} ${appt.appointment_time}</td>
+        <td>₱${parseFloat(appt.amount || 0).toFixed(2)}</td>
+        <td><span class="status-badge ${statusClass}">${appt.status}</span></td>
+        <td>
+          <button class="btn-action btn-edit" onclick="editAppointment(${appt.id})">
+            <i class="fas fa-edit"></i>
+          </button>
+          ${appt.status === 'Scheduled' ? `
+            <button class="btn-action btn-complete" onclick="updateAppointmentStatus(${appt.id}, 'Completed')">
+              <i class="fas fa-check"></i>
+            </button>
+            <button class="btn-action btn-cancel" onclick="updateAppointmentStatus(${appt.id}, 'Cancelled')">
+              <i class="fas fa-times"></i>
+            </button>
+          ` : ''}
+        </td>
+      `;
+      
+      tbody.appendChild(row);
+    });
+  }
+  
+  function filterAppointments() {
+    const statusFilter = document.getElementById('statusFilter')?.value || 'all';
+    const searchTerm = (document.getElementById('searchAppointments')?.value || '').toLowerCase();
+    
+    let filtered = [...(window.allAppointments || [])];
+    
+    // Filter by status
+    if (statusFilter !== 'all') {
+      filtered = filtered.filter(appt => appt.status === statusFilter);
+    }
+    
+    // Filter by search term
+    if (searchTerm) {
+      filtered = filtered.filter(appt => 
+        (appt.customer_name && appt.customer_name.toLowerCase().includes(searchTerm)) ||
+        (appt.phone && appt.phone.includes(searchTerm)) ||
+        (appt.service && appt.service.toLowerCase().includes(searchTerm))
+      );
+    }
+    
+    displayAppointments(filtered);
+  }
+  
+  async function updateAppointmentStatus(id, status) {
+    if (!confirm(`Are you sure you want to mark this appointment as ${status}?`)) {
+      return;
+    }
+    
+    try {
+      const response = await fetch('update_appointment_status.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `appointment_id=${id}&status=${status}`
+      });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        alert('Appointment status updated successfully');
+        fetchAppointments();
+      } else {
+        throw new Error(result.message || 'Failed to update status');
+      }
+    } catch (error) {
+      console.error('Error updating appointment status:', error);
+      alert('Error updating status: ' + error.message);
+    }
+  }
+  
+  function formatDate(dateString) {
+    if (!dateString) return 'N/A';
+    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString('en-US', options);
+  }
+  
+  // Add event listeners when the document is ready
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners for filters
+    const statusFilter = document.getElementById('statusFilter');
+    const searchInput = document.getElementById('searchAppointments');
+    
+    if (statusFilter) {
+      statusFilter.addEventListener('change', filterAppointments);
+    }
+    
+    if (searchInput) {
+      searchInput.addEventListener('input', filterAppointments);
+    }
+    
+    // Initial fetch
+    fetchAppointments();
+  });
+</script>
+
+</body>
+</html>

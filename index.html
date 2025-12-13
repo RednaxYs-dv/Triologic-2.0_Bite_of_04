@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don Pedro Barberia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Success Popup Styles */
+    .success-popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+    }
+
+    .popup-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .popup-content h3 {
+      color: #2ecc71;
+      margin-bottom: 20px;
+    }
+
+    .popup-content p {
+      margin-bottom: 25px;
+      color: #666;
+    }
+
+    .popup-content button {
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .popup-content button:hover {
+      background-color: #27ae60;
+    }
+
+    /* Cover Page Styles */
+    .cover-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('cover.jpg') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      z-index: 1000;
+      transition: opacity 0.5s ease;
+    }
+    
+    .cover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 20px;
+    }
+    
+    .cover-page h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: 4rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    
+    .cover-page p {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    
+    .cover-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #948979;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .cover-btn:hover {
+      background-color: #948979;
+      transform: translateY(-3px);
+    }
+
+    /* Salon Page Styles (initially hidden) */
+    .salon-page {
+      display: none;
+    }
+
+    /* Show salon page when cover is hidden */
+    .cover-hidden + .salon-page {
+      display: block;
+    }
+
+    /* Header and Navbar Styles */
+    header {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('coverpage.jpg') no-repeat center center;
+      background-size: cover;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+
+    #userInfo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #userInfo span {
+      font-weight: bold;
+      color: white;
+    }
+
+    #userInfo button {
+      background: #948979;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #userInfo button:hover {
+      background: #7a6e5f;
+    }
+      background-color: rgba(0, 0, 0, 0.8);
+      position: fixed;
+      width: 90%;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: #111;
+      padding: 15px 5%;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+
+    .logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      color: #d2691e;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #d2691e;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-auth-btn {
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .nav-login {
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    .nav-login:hover {
+      background-color: #948979;
+    }
+
+    .nav-register {
+      background-color: #948979;
+      color: white;
+    }
+
+    .nav-register:hover {
+      background-color: #393E46;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 10%;
+      padding-top: 80px; /* Account for fixed navbar */
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: 4rem;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero-text p {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .primary {
+      background-color: #393E46;
+      color: white;
+    }
+
+    .primary:hover {
+      background-color: #393E46;
+      transform: translateY(-3px);
+    }
+
+    .btn:not(.primary) {
+      background-color: transparent;
+      color: white;
+      border: 1px solid white;
+    }
+
+    .btn:not(.primary):hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+      
+      .contact-info {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: #111;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 0;
+        gap: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav.active {
+        left: 0;
+      }
+
+      .auth-buttons {
+        margin: 20px auto;
+        flex-direction: column;
+        width: 80%;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      .logo-img {
+        height: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .logo-img {
+        height: 25px;
+      }
+    }
+
+    /* Add the login/register modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .auth-toggle {
+      display: flex;
+      margin-top: 15px;
+    }
+
+    .auth-toggle-btn {
+      background: none;
+      border: none;
+      color: #007bff;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 5px;
+    }
+
+    .auth-toggle-btn:hover {
+      text-decoration: underline;
+    }
+    
+    /* Style for the login/register forms */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .btn-login {
+      background-color: #393E46;
+    }
+
+    .btn-register {
+      background-color: #393E46;
+    }
+    
+    .nav-feedback-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: none;
+      color: #333;
+    }
+  
+    .nav-feedback-btn:hover {
+      color: #d2691e;
+    }
+
+    /* Style for the feedback modal */
+    #feedbackModal .modal-content {
+      width: 400px;
+      max-width: 90%;
+    }
+
+    #feedbackForm {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #feedbackForm label {
+      margin-top: 10px;
+    }
+
+    #feedbackForm textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    #feedbackForm button {
+      margin-top: 20px;
+      background-color: #d2691e;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Alert styles */
+    .success-alert, .error-alert {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .success-alert {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+    }
+
+    .error-alert {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+    }
+
+    .alert-content {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .alert-content h3 {
+      margin: 0 0 15px 0;
+      color: #0c5460;
+    }
+
+    .error-alert h3 {
+      color: #721c24;
+    }
+
+    .alert-content p {
+      margin: 8px 0;
+      color: #0c5460;
+    }
+
+    .error-alert p {
+      color: #721c24;
+    }
+
+    .alert-content button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .alert-content button:hover {
+      background: #0056b3;
+    }
+
+    /* Service Card Styles */
+    .service {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      height: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .service img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .service:hover img {
+      transform: scale(1.1);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      right: auto;
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 25px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      text-align: center;
+    }
+
+    .service:hover .overlay {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .overlay h4 {
+      margin: 0 0 15px 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .overlay p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+#appointmentForm select,
+#appointmentForm textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+#appointmentForm textarea {
+  height: 100px;
+}
+
+.success-message {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+  </style>
+</head>
+<body>
+  <!-- Cover Page -->
+  <section class="cover-page" id="coverPage">
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <h1>Don Pedro Barbershop</h1>
+      <p>Experience premium grooming services in the heart of New Manila</p>
+      <a href="#" class="cover-btn" id="enterSalonBtn">Enter Salon</a>
+    </div>
+  </section>
+
+    <!-- Salon Page (initially hidden) -->
+    <div class="salon-page">
+      <header>
+        <div class="navbar" id="navbar">
+          <div class="logo-container">
+            <img src="donpedro.png" alt="Don Pedro Logo" class="logo-img">
+            <div class="logo">DON PEDRO</div>
+          </div>
+          <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <nav id="mainNav">
+            <a href="#">Barber shop</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#" onclick="openModal('feedbackModal'); return false;">Feedback</a>
+            <a href="admin-dashboard.html" id="adminNav" style="display: none; color: #948979; text-decoration: none; padding: 5px 10px; border-radius: 5px; margin-left: 10px;">
+                <i class="fas fa-user-shield"></i> Admin
+            </a>
+          </nav>
+            <div class="auth-buttons">
+              <button class="nav-auth-btn nav-login" onclick="openModal('loginModal')">Login</button>
+              <button class="nav-auth-btn nav-register" onclick="openModal('registerModal')">Register</button>
+              <div id="userInfo" style="display:none; color:white; font-weight:bold;">
+                <span id="usernameDisplay"></span>
+                <button id="logoutBtn" style="margin-left:10px; cursor:pointer; background:#948979; border:none; padding:5px 10px; border-radius:5px; color:white;">Logout</button>
+              </div>
+            </div>
+          </nav>
+          
+          <div class="contact-info">
+            <a href="https://www.google.com/maps?q=Retail+C+Tower+4,+Don+Pedro+Barbershop,+Tower+5,+Col.+%E3%83%9B%E3%83%8B%E3%83%BC%E3%83%BB%E3%82%BB%E3%83%8A%E3%83%BC%E3%83%BB%E3%82%A2%E3%83%99%E3%83%8B%E3%83%A5%E3%83%BC+Quezon+City,+1111+Metro+Manila&ftid=0x3397b78247021e8d:0x1f3298c226d53e2a&entry=gps&lucs=,9425955194275314,94224825,94227247,94227248,94231188,47071704,47069508,94218641,94203019,47084304&g_ep=CAISEjI1LjIwLjAuNzU3ODEwNjA5MBgAINeCAypiLDk0MjU5NTUxOTQyNzUzMTQsOTQyMjQ4MjUsOTQyMjcyNDcsOTQyMjcyNDgsOTQyMzExODgsNDcwNzE3MDQsNDcwNjk1MDgsOTQyMTg2NDEsOTQyMDMwMTksNDcwODQzMDRCAlBI&skid=5ef2d489-451f-4a7e-b8d3-583ff2b6e367&g_st=com.google.maps.preview.copy" target="_blank">New Manila</a>
+            <a href="tel:+639754703724"> +639754703724</a>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Don Pedro<br>Barbershop</h1>
+            <p>Let your hair do the talking.<br>We are the creators of your next fashion statement.</p>
+            <div class="hero-buttons">
+              <a href="#" class="btn primary" id="makeAppointmentBtn" style="display: none;">Make Appointment</a>
+              <a href="#contact" class="btn">Contact Us</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="about" class="welcome">
+        <h3>About Don Pedro Barberia</h3>
+        <p>
+          Founded in the heart of New Manila, <strong>Don Pedro Barberia</strong> is more than just a barbershop — it's a grooming experience.
+          We pride ourselves on combining traditional barbering techniques with a modern, upscale atmosphere.
+        </p>
+        <p>
+          Our expert barbers are artists, dedicated to giving you sharp cuts, clean fades, and a relaxing time in the chair.
+          Whether you're here for a quick trim, a hot towel shave, or just to unwind with a drink and some conversation — we've got you.
+        </p>
+        <p><strong>Relax. Look Great. Feel Confident.</strong> That's the Don Pedro promise.</p>
+      </section>
+
+      <section id="services" class="services">
+        <div class="service fade-in">
+          <img src="beard.jpg" alt="Beard Service" />
+          <div class="overlay">
+            <div class="overlay-content">
+              <h4>Beard</h4>
+              <p>
+                Haircut with hot towel<br>
+                Hot lather neck shave: 350<br>
+                Beard trim with razor face shave: 200<br>
+                Hot lather head shave: 100
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="service fade-in">
+          <img src="haircut.jpg" alt="Haircut Service" />
+          <div class="overlay">
+            <div class="overlay-content">
+              <h4>Haircut</h4>
+              <p>
+                Classic haircut with precision trim<br>
+                Includes shampoo and styling<br>
+                Hot towel treatment<br>
+                Neck and shoulder massage
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="service fade-in">
+          <img src="mustache.jpg" alt="Beard and Mustache Trim" />
+          <div class="overlay">
+            <div class="overlay-content">
+              <h4>Beard & Mustache Trim</h4>
+              <p>
+                Precision beard shaping<br>
+                Mustache styling and waxing<br>
+                Hot towel treatment<br>
+                Face massage
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="service fade-in">
+          <img src="massage.jpg" alt="Massage" />
+          <div class="overlay">
+            <div class="overlay-content">
+              <h4>Massage</h4>
+              <p>
+                Scalp massage: 200<br>
+                Shoulder massage: 150<br>
+                Full body massage: 500<br>
+                Hot stone massage: 600
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <h2>Admin Dashboard</h2>
+        <div class="admin-section">
+          <h3>Registered Users</h3>
+          <div id="usersTable" class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody">
+                <!-- Users will be populated here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <footer>
+          <p>&copy; 2025 Don Pedro Barberia. All rights reserved.</p>
+        </footer>
+      </section>
+
+ <!-- Modal for Appointment -->
+<div id="appointmentModal" class="modal">
+  <div class="modal-content">
+    <span onclick="closeModal('appointmentModal')" class="close">&times;</span>
+    <h2>Book Your Appointment</h2>
+    <form id="appointmentForm">
+      <input type="text" id="appointmentName" placeholder="Your Name" required value="" /><br/>
+      <input type="tel" id="appointmentPhone" placeholder="Phone Number" required /><br/>
+      <select id="appointmentService" required>
+        <option value="">Select Service</option>
+        <option value="Haircut">Haircut</option>
+        <option value="Beard Trim">Beard Trim</option>
+        <option value="Massage">Massage</option>
+        <option value="Full Service">Full Service</option>
+      </select><br/>
+      <input type="date" id="appointmentDate" required /><br/>
+      <input type="time" id="appointmentTime" required /><br/>
+      <textarea id="appointmentNotes" placeholder="Additional notes (optional)"></textarea><br/>
+      <button type="submit" class="btn primary">Book Appointment</button>
+    </form>
+    <div id="appointmentResult" style="display:none;"></div>
+  </div>
+</div>
+
+    <!-- Modal for Login -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span onclick="closeModal('loginModal')" class="close">&times;</span>
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input type="text" id="loginUsername" name="username" placeholder="Username" required />
+          <input type="password" id="loginPassword" name="password" placeholder="Password" required />
+          <button type="submit" class="auth-btn btn-login">Login</button>
+        </form>
+        <div class="auth-toggle">
+          <span>Don't have an account?</span>
+          <button class="auth-toggle-btn" onclick="showRegister()">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info Display -->
+
+<!-- Modal for Registration -->
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('registerModal')">&times;</span>
+    <h2>Register</h2>
+    <form id="registrationForm">
+      <div class="form-group">
+        <input type="text" id="regUsername" name="username" placeholder="Username" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="regEmail" name="email" placeholder="Email" required>
+      </div>
+      <div class="form-group">
+        <input type="password" id="regPassword" name="password" placeholder="Password" required>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="auth-btn btn-register">Register</button>
+      </div>
+    </form>
+    <div class="auth-toggle">
+      <span>Already have an account?</span>
+      <button class="auth-toggle-btn" onclick="showLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal">
+      <div class="modal-content">
+        <span onclick="closeModal('feedbackModal')" class="close">&times;</span>
+        <h2>We'd Love Your Feedback!</h2>
+        <form id="feedbackFormModal">
+          <label for="modalName">Your Name:</label>
+          <input type="text" id="modalName" name="name" required />
+
+          <label for="modalExperience">How was your experience?</label>
+          <textarea id="modalExperience" name="experience" required></textarea>
+
+          <label for="modalRating">Rate us (1 to 5):</label>
+          <input type="number" id="modalRating" name="rating" min="1" max="5" required />
+
+          <button type="submit" class="btn">Submit Feedback</button>
+        </form>
+        <div id="modalFeedbackResult" style="display:none; margin-top:1rem;"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        </div>
+        <p><a href="https://www.google.com/maps?q=Retail+C+Tower+4,+Don+Pedro+Barbershop,+Tower+5,+Col.+%E3%83%9B%E3%83%8B%E3%83%BC%E3%83%BB%E3%82%BB%E3%83%8A%E3%83%BC%E3%83%BB%E3%82%A2%E3%83%99%E3%83%8B%E3%83%A5%E3%83%BC+Quezon+City,+1111+Metro+Manila&ftid=0x3397b78247021e8d:0x1f3298c226d53e2a&entry=gps&lucs=,9425955194275314,94224825,94227247,94227248,94231188,47071704,47069508,94218641,94203019,47084304&g_ep=CAISEjI1LjIwLjAuNzU3ODEwNjA5MBgAINeCAypiLDk0MjU5NTUxOTQyNzUzMTQsOTQyMjQ4MjUsOTQyMjcyNDcsOTQyMjcyNDgsOTQyMzExODgsNDcwNzE3MDQsNDcwNjk1MDgsOTQyMTg2NDEsOTQyMDMwMTksNDcwODQzMDRCAlBI&skid=5ef2d489-451f-4a7e-b8d3-583ff2b6e367&g_st=com.google.maps.preview.copy" target="_blank">New Manila</a> | <a href="tel:+639754703724">+639754703724</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+
+// Appointment form handling
+document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form values
+  const name = document.getElementById('appointmentName').value;
+  const phone = document.getElementById('appointmentPhone').value;
+  const service = document.getElementById('appointmentService').value;
+  const date = document.getElementById('appointmentDate').value;
+  const time = document.getElementById('appointmentTime').value;
+  const notes = document.getElementById('appointmentNotes').value;
+  const username = localStorage.getItem('username');
+  
+  // Basic validation
+  if (!name || !phone || !service || !date || !time) {
+    alert('Please fill in all required fields');
+    return;
+  }
+  
+  // Send data to server
+  fetch('book-appointment.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: `name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&service=${encodeURIComponent(service)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}&notes=${encodeURIComponent(notes)}`,
+    credentials: 'same-origin' // Include cookies for session
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
+  })
+  .then(data => {
+    console.log('Response data:', data); // Debug log
+    const resultDiv = document.getElementById('appointmentResult');
+    resultDiv.style.display = 'block';
+    
+    if (data && data.success) {
+      resultDiv.innerHTML = `
+        <div class="success-message">
+          <h4>Appointment Booked Successfully!</h4>
+          <p><strong>Service:</strong> ${service}</p>
+          <p><strong>Date:</strong> ${date}</p>
+          <p><strong>Time:</strong> ${time}</p>
+          <p>We'll see you soon!</p>
+        </div>
+      `;
+      
+      // Clear form
+      document.getElementById('appointmentForm').reset();
+      
+      // Auto-close after 5 seconds
+      setTimeout(() => {
+        closeModal('appointmentModal');
+        resultDiv.style.display = 'none';
+      }, 5000);
+    } else {
+      throw new Error(data?.message || 'Unknown error occurred');
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    const resultDiv = document.getElementById('appointmentResult');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <div class="error-message">
+        <h4>Error Booking Appointment</h4>
+        <p>${error.message || 'Could not connect to server. Please try again later.'}</p>
+        <p>Check console for more details.</p>
+      </div>
+    `;
+  });
+});
+
+// Auto-fill name for logged-in users when opening appointment modal
+document.getElementById('makeAppointmentBtn').addEventListener('click', function(e) {
+  e.preventDefault();
+  const username = localStorage.getItem('username');
+  if (username) {
+    document.getElementById('appointmentName').value = username;
+  }
+  openModal('appointmentModal');
+});
+    
+    // Check if user is logged in
+    function checkLoginStatus() {
+  const userInfo = document.getElementById('userInfo');
+  const loginBtn = document.querySelector('.nav-auth-btn.nav-login');
+  const registerBtn = document.querySelector('.nav-auth-btn.nav-register');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const adminNav = document.getElementById('adminNav');
+  const makeAppointmentBtn = document.getElementById('makeAppointmentBtn');
+  
+  // Check if user is logged in
+  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const isAdmin = localStorage.getItem('isAdmin');
+  const username = localStorage.getItem('username');
+  
+  if (isLoggedIn) {
+    userInfo.style.display = 'block';
+    loginBtn.style.display = 'none';
+    registerBtn.style.display = 'none';
+    logoutBtn.style.display = 'block';
+    makeAppointmentBtn.style.display = 'block';
+    
+    // Display username
+    document.getElementById('usernameDisplay').textContent = username;
+    
+    if (isAdmin) {
+      adminNav.style.display = 'block';
+    }
+  } else {
+    userInfo.style.display = 'none';
+    loginBtn.style.display = 'block';
+    registerBtn.style.display = 'block';
+    logoutBtn.style.display = 'none';
+    makeAppointmentBtn.style.display = 'none';
+    adminNav.style.display = 'none';
+  }
+}
+
+    // Login Form Handling
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = this.querySelector('input[name="username"]').value;
+      const password = this.querySelector('input[name="password"]').value;
+      
+      fetch('login.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Update navbar with username
+          document.getElementById('usernameDisplay').textContent = username;
+          
+          // Hide login/register buttons
+          document.querySelector('.nav-auth-btn.nav-login').style.display = 'none';
+          document.querySelector('.nav-auth-btn.nav-register').style.display = 'none';
+          
+          // Show user info
+          document.getElementById('userInfo').style.display = 'block';
+          document.getElementById('makeAppointmentBtn').style.display = 'block';
+          
+          // Close login modal
+          closeModal('loginModal');
+          
+          // Show success message
+          alert('Login successful!');
+          
+          // Store login status
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('username', username);
+          localStorage.setItem('isAdmin', data.isAdmin);
+          
+          // Redirect based on role
+          if (data.redirect) {
+            window.location.href = data.redirect;
+          }
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred during login');
+      });
+    });
+    
+    // Registration Form Handling
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const username = document.getElementById('regUsername').value;
+  const email = document.getElementById('regEmail').value;
+  const password = document.getElementById('regPassword').value;
+  
+  fetch('register.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: `username=${encodeURIComponent(username)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      // Show success notification
+      alert('Registration successful! You can now login.');
+      
+      // Close registration modal
+      closeModal('registerModal');
+      
+      // Clear form
+      this.reset();
+      
+      // Optionally show login modal
+      // openModal('loginModal');
+    } else {
+      alert(data.message || 'Registration failed. Please try again.');
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('An error occurred during registration');
+  });
+});
+
+    // Logout Function
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      // Clear login status
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('username');
+      localStorage.removeItem('isAdmin');
+      
+      // Hide user info
+      document.getElementById('userInfo').style.display = 'none';
+      document.getElementById('makeAppointmentBtn').style.display = 'none';
+      
+      // Show login/register buttons
+      document.querySelector('.nav-auth-btn.nav-login').style.display = 'block';
+      document.querySelector('.nav-auth-btn.nav-register').style.display = 'block';
+      
+      alert('Logged out successfully!');
+      
+      // Redirect to index page
+      window.location.href = 'index.html';
+    });
+
+    // Cover page functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const enterBtn = document.getElementById('enterSalonBtn');
+      const coverPage = document.getElementById('coverPage');
+      
+      enterBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Fade out cover page
+        coverPage.style.opacity = '0';
+        
+        // After fade out completes, hide cover and show salon page
+        setTimeout(function() {
+          coverPage.classList.add('cover-hidden');
+          coverPage.style.display = 'none';
+        }, 500); // Match this with the CSS transition time
+      });
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+      });
+    });
+
+    // Feedback form handling for modal
+    document.getElementById('feedbackFormModal').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('modalName').value;
+      const experience = document.getElementById('modalExperience').value;
+      const rating = document.getElementById('modalRating').value;
+      
+      const resultDiv = document.getElementById('modalFeedbackResult');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        <h4>Thank you, ${name}!</h4>
+        <p><strong>Your Experience:</strong> ${experience}</p>
+        <p><strong>Rating:</strong> ${rating}/5</p>
+      `;
+      
+      // Auto-close after 3 seconds
+      setTimeout(() => {
+        closeModal('feedbackModal');
+        resultDiv.style.display = 'none';
+        this.reset();
+      }, 3000);
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Appointment Modal
+    document.querySelector('.btn.primary').addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal('appointmentModal');
+    });
+
+    // Generic Modal Functions
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Toggle between login and register forms
+    function showRegister() {
+      closeModal('loginModal');
+      openModal('registerModal');
+    }
+
+    function showLogin() {
+      closeModal('registerModal');
+      openModal('loginModal');
+    }
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    });
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(el => observer.observe(el));
+
+    // Feedback form handling
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const experience = document.getElementById('experience').value;
+      const rating = document.getElementById('rating').value;
+      
+      const resultDiv = document.getElementById('feedbackResult');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        <h4>Thank you, ${name}!</h4>
+        <p><strong>Your Experience:</strong> ${experience}</p>
+        <p><strong>Rating:</strong> ${rating}/5</p>
+      `;
+      
+      this.reset();
+    });
+
+    function showAdminDashboard() {
+      const adminDashboard = document.getElementById('admin-dashboard');
+      adminDashboard.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

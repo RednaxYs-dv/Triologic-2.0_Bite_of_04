@@ -1,0 +1,82 @@
+[01-Jun-2025 15:22:40 Europe/Berlin] [2025-06-01 15:22:40] Error: User is already logged in
+
+[2025-06-01 15:22:40] Error: User is already logged in
+[01-Jun-2025 15:22:47 Europe/Berlin] [2025-06-01 15:22:47] Error: User is already logged in
+
+[2025-06-01 15:22:47] Error: User is already logged in
+[01-Jun-2025 15:22:52 Europe/Berlin] [2025-06-01 15:22:52] Error: User is already logged in
+
+[2025-06-01 15:22:52] Error: User is already logged in
+[01-Jun-2025 15:28:58 Europe/Berlin] [2025-06-01 15:28:58] Error: User is already logged in
+
+[2025-06-01 15:28:58] Error: User is already logged in
+[01-Jun-2025 15:29:14 Europe/Berlin] [2025-06-01 15:29:14] Error: User is already logged in
+
+[2025-06-01 15:29:14] Error: User is already logged in
+[01-Jun-2025 15:29:20 Europe/Berlin] [2025-06-01 15:29:20] Error: User is already logged in
+
+[2025-06-01 15:29:20] Error: User is already logged in
+[01-Jun-2025 16:00:00 Europe/Berlin] [2025-06-01 16:00:00] Incoming POST data: Array
+(
+    [username] => admin
+    [password] => asdas
+)
+
+
+[2025-06-01 16:00:00] Incoming POST data: Array
+(
+    [username] => admin
+    [password] => asdas
+)
+
+[01-Jun-2025 16:00:00 Europe/Berlin] [2025-06-01 16:00:00] Login attempt - Username: admin
+
+[2025-06-01 16:00:00] Login attempt - Username: admin
+[01-Jun-2025 16:00:07 Europe/Berlin] [2025-06-01 16:00:07] Incoming POST data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+
+[2025-06-01 16:00:07] Incoming POST data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+[01-Jun-2025 16:00:07 Europe/Berlin] [2025-06-01 16:00:07] Login attempt - Username: admin
+
+[2025-06-01 16:00:07] Login attempt - Username: admin
+[01-Jun-2025 16:11:03 Europe/Berlin] [2025-06-01 16:11:03] Incoming POST data: Array
+(
+    [username] => admin1
+    [password] => admin123
+)
+
+
+[2025-06-01 16:11:03] Incoming POST data: Array
+(
+    [username] => admin1
+    [password] => admin123
+)
+
+[01-Jun-2025 16:11:03 Europe/Berlin] [2025-06-01 16:11:03] Login attempt - Username: admin1
+
+[2025-06-01 16:11:03] Login attempt - Username: admin1
+[01-Jun-2025 16:11:10 Europe/Berlin] [2025-06-01 16:11:10] Incoming POST data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+
+[2025-06-01 16:11:10] Incoming POST data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+[01-Jun-2025 16:11:10 Europe/Berlin] [2025-06-01 16:11:10] Login attempt - Username: admin
+
+[2025-06-01 16:11:10] Login attempt - Username: admin
